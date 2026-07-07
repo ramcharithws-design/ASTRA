@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------
+   GLOBAL BASE STYLES
+   Change fonts, base colors etc. in tailwind.config.js -- this file only
+   holds structural / reset rules that Tailwind utilities can't express.
+--------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+}
+
+body {
+  @apply bg-base-bg text-ink font-body antialiased;
+  overflow-x: hidden;
+}
+
+/* Selection color */
+::selection {
+  background-color: #d4af37;
+  color: #050505;
+}
+
+/* Scrollbar styling (webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
+
+/* Utility: gold gradient text, used for highlighted words in headings */
+.text-gold-gradient {
+  background: linear-gradient(90deg, #d4af37, #f5d061, #d4af37);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Utility: glass morphism panel */
+.glass {
+  background: rgba(22, 22, 22, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Utility: thin gold hairline divider */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+}
+
+/* Respect reduced-motion preference across the whole site */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus ring everywhere, styled to match the gold accent */
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 3px;
+}
